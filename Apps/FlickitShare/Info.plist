@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Flick-it</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>XPC!</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>FlickitBundlePrefix</key>
+	<string>$(FLICKIT_BUNDLE_PREFIX)</string>
+	<key>FlickitKeychainGroup</key>
+	<string>$(AppIdentifierPrefix)$(FLICKIT_BUNDLE_PREFIX).shared</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_flickit._tcp</string>
+	</array>
+	<key>NSExtension</key>
+	<dict>
+		<key>NSExtensionAttributes</key>
+		<dict>
+			<key>NSExtensionActivationRule</key>
+			<string>SUBQUERY(extensionItems, $item,
+  SUBQUERY($item.attachments, $file,
+    (ANY $file.registeredTypeIdentifiers UTI-CONFORMS-TO "public.data")
+    OR (ANY $file.registeredTypeIdentifiers UTI-CONFORMS-TO "public.url")
+  ).@count == $item.attachments.@count
+  AND $item.attachments.@count &lt;= 20
+).@count == extensionItems.@count AND SUBQUERY(extensionItems, $item, $item.attachments.@count &gt; 0).@count &gt; 0 AND extensionItems.@count &lt;= 20</string>
+		</dict>
+		<key>NSExtensionPointIdentifier</key>
+		<string>com.apple.share-services</string>
+		<key>NSExtensionPrincipalClass</key>
+		<string>$(PRODUCT_MODULE_NAME).ShareViewController</string>
+	</dict>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Flick-it finds your Mac on the local network and sends the items you flick to it. Nothing leaves your network.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Flick-it uses your iPhone's tilt to aim where an item lands on your Mac's screen.</string>
+</dict>
+</plist>

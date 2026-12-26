@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Flickit.Core/Flickit.Core.csproj" />
+  <Project Path="Flickit.Core.Tests/Flickit.Core.Tests.csproj" />
+  <Project Path="Flickit.Install/Flickit.Install.csproj" />
+  <Project Path="Flickit.Headless/Flickit.Headless.csproj" />
+  <Project Path="Flickit.VectorCheck/Flickit.VectorCheck.csproj" />
+</Solution>

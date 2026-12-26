@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Windows platform services: DNS-SD advertisement (DnsServiceRegister), shell launch/reveal,
+       and standard Windows paths. Pure Win32 P/Invoke; zero NuGet packages. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>Flickit.Windows</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Flickit.Core\Flickit.Core.csproj" />
+  </ItemGroup>
+</Project>

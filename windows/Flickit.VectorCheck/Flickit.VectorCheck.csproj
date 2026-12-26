@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Checks Flickit.Core against Docs/test-vectors/protocol-v1.json. A plain program, no test packages. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Flickit.VectorCheck</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Flickit.Core/Flickit.Core.csproj" />
+  </ItemGroup>
+</Project>

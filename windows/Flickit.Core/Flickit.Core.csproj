@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Protocol v1 core shared by the Windows (V2) and Linux (V3) receivers. Platform crypto only.
+       No trimming settings: they pull the ILLink package from NuGet, and builds stay offline. -->
+  <PropertyGroup>
+    <RootNamespace>Flickit.Core</RootNamespace>
+  </PropertyGroup>
+</Project>

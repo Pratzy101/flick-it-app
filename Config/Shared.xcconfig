@@ -1,0 +1,15 @@
+// Shared build settings for every Flick-it target.
+// Per-machine values (DEVELOPMENT_TEAM, MAC_SIGN_IDENTITY) live in Local.xcconfig, which is gitignored.
+// Copy Local.xcconfig.example to Local.xcconfig and fill in your Personal Team ID.
+
+// The Mac app is ad-hoc signed unless Local.xcconfig names a certificate. A stable certificate
+// matters: macOS ties firewall and Local Network approvals to the signature, and an ad-hoc
+// signature changes on every build, so approvals would not survive a rebuild.
+MAC_SIGN_IDENTITY = -
+
+// Bundle ID prefix for every target: <prefix>.mac, .ios, .ios.share, .send, and the shared
+// keychain group <prefix>.shared. Set your own in Local.xcconfig (bundle IDs must be unique to
+// your Apple team); keychain service names derive from it too, so keep it stable once installed.
+FLICKIT_BUNDLE_PREFIX = com.example.flickit
+
+#include? "Local.xcconfig"

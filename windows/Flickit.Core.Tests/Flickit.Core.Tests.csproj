@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Unit tests for Flickit.Core. A plain program with its own small runner: test packages would come from NuGet. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Flickit.Core.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Flickit.Core/Flickit.Core.csproj" />
+    <ProjectReference Include="../Flickit.Install/Flickit.Install.csproj" />
+  </ItemGroup>
+</Project>

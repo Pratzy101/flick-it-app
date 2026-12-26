@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Installer logic with no Windows calls (D49): payload check, guarded unzip, folder swap.
+       Portable, so its tests run on every platform. Flickit.Setup adds the Windows parts. -->
+  <PropertyGroup>
+    <RootNamespace>Flickit.Install</RootNamespace>
+  </PropertyGroup>
+</Project>

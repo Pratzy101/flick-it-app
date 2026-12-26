@@ -1,0 +1,11 @@
+// Copy to Config/Local.xcconfig (gitignored) and set your team.
+// Find it in Xcode > Settings > Accounts, or in the Signing & Capabilities tab.
+DEVELOPMENT_TEAM = YOURTEAMID
+
+// Sign the Mac app with your development certificate so firewall and Local Network approvals
+// survive rebuilds. Leave out to sign ad hoc.
+MAC_SIGN_IDENTITY = Apple Development
+
+// Your own reverse-DNS prefix for the bundle IDs (for example com.yourname.flickit). Bundle IDs
+// must be unique to your Apple team. Keep it stable once installed: keys and pairings live under it.
+FLICKIT_BUNDLE_PREFIX = com.yourname.flickit

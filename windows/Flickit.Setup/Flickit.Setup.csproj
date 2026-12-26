@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Flick-it Setup (D49): one self-contained exe that installs, updates and uninstalls the app for
+       the current user. Only .NET and Win32: no installer framework, no packages.
+       windows/build-setup.ps1 publishes the app, zips it and passes the zip and its SHA-256 here:
+         -p:FlickitPayload=<path to app.zip> -p:FlickitPayloadSha256=<hex>
+       Without them it still builds, and refuses to install ("this Setup has no app inside"). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>Flickit.Setup</RootNamespace>
+    <AssemblyName>Flick-it Setup</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\Flickit.App\Assets\Flickit.ico</ApplicationIcon>
+    <!-- Keep equal to Flickit.App's <Version>. -->
+    <Version>1.0.0</Version>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Flickit.Install\Flickit.Install.csproj" />
+    <ProjectReference Include="..\Flickit.Windows\Flickit.Windows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(FlickitPayload)' != ''">
+    <EmbeddedResource Include="$(FlickitPayload)" LogicalName="Flickit.Setup.app.zip" />
+  </ItemGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>FlickitPayloadSha256</_Parameter1>
+      <_Parameter2>$(FlickitPayloadSha256)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>

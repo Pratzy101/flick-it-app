@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Headless receiver (W2a): pairs and receives from the console, for interop tests with flick-send. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Flickit.Headless</RootNamespace>
+    <AssemblyName>flickit-headless</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Flickit.Core/Flickit.Core.csproj" />
+  </ItemGroup>
+</Project>
